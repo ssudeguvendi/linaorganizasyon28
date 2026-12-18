@@ -208,7 +208,7 @@ a {
   position: absolute;
   inset: 0;
   z-index: -3;
-  background: url("lina-sahil.jpeg") center 56% / cover no-repeat;
+  background: url("lina-sahil.webp") center 56% / cover no-repeat;
   filter: saturate(1.18) contrast(1.14) brightness(.96);
   transform: scale(1.015);
 }
