@@ -73,8 +73,8 @@
 <g class="lj-decor"><path d="M112 239V158Q158 102 204 158V239" stroke="#b9955e" stroke-width="5" fill="none"/><path d="M113 211Q95 164 140 137M204 211Q221 164 176 137" stroke="#8d9c7d" stroke-width="5" fill="none"/><use href="#lj-flower" x="113" y="177"/><use href="#lj-flower" x="122" y="151"/><use href="#lj-flower" x="143" y="137"/><use href="#lj-flower" x="171" y="137"/><use href="#lj-flower" x="193" y="151"/><use href="#lj-flower" x="204" y="177"/></g>
 <g class="lj-tables" fill="#fff7ef" stroke="#b9955e"><path d="M36 208V240M86 208V240M230 208V240M280 208V240" stroke-width="4"/><ellipse cx="61" cy="207" rx="36" ry="10"/><ellipse cx="255" cy="207" rx="36" ry="10"/><path d="M25 207L29 231H93L97 207M219 207L223 231H287L291 207"/><use href="#lj-flower" x="61" y="199"/><use href="#lj-flower" x="255" y="199"/></g>
 </g>
-<g class="lj-truck"><ellipse cx="110" cy="292" rx="103" ry="9" fill="#b69a88" opacity=".24"/><rect x="12" y="189" width="142" height="81" rx="7" fill="url(#lj-truck)" stroke="#b98d8e" stroke-width="2"/><path d="M154 214H186L212 240V270H154Z" fill="#d5a4a4" stroke="#b98d8e" stroke-width="2"/><path d="M164 221H183L199 239H164Z" fill="#f6eae4" stroke="#a98f86"/><path d="M15 270H213" stroke="#9c7770" stroke-width="5"/><text x="83" y="221" text-anchor="middle" font-family="Georgia" font-size="25" fill="#815b55" letter-spacing="3">LINA</text><text x="83" y="239" text-anchor="middle" font-size="9" fill="#815b55" letter-spacing="1">ORGANİZASYON 28</text><g fill="#655957" stroke="#a58e84" stroke-width="3"><circle cx="48" cy="274" r="15"/><circle cx="181" cy="274" r="15"/></g><g fill="#e6c8ad"><circle cx="48" cy="274" r="6"/><circle cx="181" cy="274" r="6"/></g><rect x="203" y="250" width="9" height="6" rx="2" fill="#fff0b9"/></g>
-<g class="lj-sparkles" fill="#c6a064"><path d="M410 55l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M735 110l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M552 13l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+<g class="lj-truck"><ellipse cx="110" cy="292" rx="103" ry="9" fill="#b69a88" opacity=".24"/><rect x="12" y="189" width="142" height="81" rx="7" fill="url(#lj-truck)" stroke="#b98d8e" stroke-width="2"/><path d="M154 214H186L212 240V270H154Z" fill="#d5a4a4" stroke="#b98d8e" stroke-width="2"/><path d="M164 221H183L199 239H164Z" fill="#f6eae4" stroke="#a98f86"/><path d="M15 270H213" stroke="#9c7770" stroke-width="5"/><text x="83" y="221" text-anchor="middle" font-family="Georgia" font-size="25" fill="#815b55" letter-spacing="3">LINA</text><text x="83" y="239" text-anchor="middle" font-size="9" fill="#815b55" letter-spacing="1">ORGANİZASYON 28</text><g fill="#655957" stroke="#a58e84" stroke-width="3"><circle cx="48" cy="274" r="15"/><circle cx="181" cy="274" r="15"/></g><g class="lj-wheel" style="transform-origin:48px 274px"><circle cx="48" cy="274" r="7" fill="#e6c8ad"/><path d="M48 263V285M37 274H59M40 266L56 282M40 282L56 266" stroke="#b99a83" stroke-width="1.5"/></g><g class="lj-wheel" style="transform-origin:181px 274px"><circle cx="181" cy="274" r="7" fill="#e6c8ad"/><path d="M181 263V285M170 274H192M173 266L189 282M173 282L189 266" stroke="#b99a83" stroke-width="1.5"/></g><g class="lj-door" style="transform-origin:14px 267px"><rect x="12" y="192" width="9" height="75" rx="2" fill="#b98d8e" stroke="#99756e"/><path d="M15 222v12" stroke="#f6e4cf" stroke-width="2"/></g><rect x="203" y="250" width="9" height="6" rx="2" fill="#fff0b9"/></g>
+<g class="lj-cargo"><rect x="0" y="0" width="23" height="20" rx="2" fill="#e8c7ad" stroke="#b9955e"/><path d="M11 0V20M0 7H23" stroke="#b9955e"/><use href="#lj-flower" x="11" y="-4"/></g><g class="lj-sparkles" fill="#c6a064"><path d="M410 55l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M735 110l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M552 13l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
 </svg>
 <p class="journey-message">Her adımda yanınızdayız.</p><a class="btn btn-primary journey-cta" href="#iletisim">Hayalinizdeki Organizasyonu Planlayalım →</a>
 </section>
@@ -89,12 +89,20 @@
 #lina-journey.lj-ready:not(.lj-play) .lj-truck{transform:translateX(-225px)}
 #lina-journey.lj-ready:not(.lj-play) :is(.lj-decor,.lj-tables,.lj-lights,.lj-sparkles,.journey-message){opacity:0}
 .lj-play .lj-truck{animation:lj-drive 3s ease-out both}
-.lj-play .lj-decor{animation:lj-reveal 1.4s 3.1s both}
-.lj-play .lj-tables{animation:lj-reveal 1.4s 4.4s both}
-.lj-play .lj-lights{animation:lj-reveal 1.4s 5.8s both}
-.lj-play .lj-sparkles{animation:lj-reveal 1.2s 7s both}
-.lj-play .journey-message{animation:lj-reveal 1.2s 7.4s both}
-@keyframes lj-drive{from{transform:translateX(-225px)}to{transform:translateX(158px)}}
+.lj-play .lj-decor{animation:lj-reveal 1.4s 4.5s both}
+.lj-play .lj-tables{animation:lj-reveal 1.4s 5.5s both}
+.lj-play .lj-lights{animation:lj-reveal 1.4s 6.6s both}
+.lj-play .lj-sparkles{animation:lj-reveal 1.2s 7.8s both}
+.lj-play .journey-message{animation:lj-reveal 1.2s 8.1s both}
+@keyframes lj-drive{0%{transform:translate(-225px,0)}20%{transform:translate(-130px,-2px)}40%{transform:translate(-15px,0)}60%{transform:translate(85px,-2px)}80%{transform:translate(140px,0)}100%{transform:translate(158px,0)}}
+.lj-play .lj-wheel{animation:lj-spin 3s ease-out both}
+@keyframes lj-spin{to{transform:rotate(1460deg)}}
+.lj-play .lj-door{animation:lj-open .65s 3s both}
+@keyframes lj-open{to{transform:rotate(-78deg)}}
+.lj-cargo{opacity:0}
+.lj-play .lj-cargo{animation:lj-unload 1.6s 3.5s both}
+@keyframes lj-unload{0%{opacity:0;transform:translate(174px,245px)}15%{opacity:1;transform:translate(174px,245px)}35%{opacity:1;transform:translate(151px,268px)}85%{opacity:1;transform:translate(440px,255px)}100%{opacity:0;transform:translate(455px,245px)}}
+@media(prefers-reduced-motion:reduce){#lina-journey .lj-cargo{opacity:0!important}}
 @keyframes lj-reveal{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#lina-journey *{animation:none!important;opacity:1!important}.lj-truck{transform:translateX(158px)!important}}
 </style>
