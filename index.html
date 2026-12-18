@@ -130,4 +130,14 @@ requestAnimationFrame(frame);
 #hakkimizda.lina-magic .feature-card{animation-duration:.7s}
 }
 </style>
+<style>
+@media(max-width:700px){
+#hakkimizda .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible;scroll-snap-type:none;padding:0;width:100%}
+#hakkimizda .feature-card{min-width:0;min-height:0;padding:14px 5px 16px;border-radius:13px;overflow:hidden}
+#hakkimizda .feature-card .icon{font-size:1.7rem;margin-bottom:8px}
+#hakkimizda .feature-card h3{font-size:clamp(.76rem,3.2vw,1.1rem);line-height:1.15;letter-spacing:0;overflow-wrap:anywhere}
+#hakkimizda .feature-card p{font-size:clamp(.62rem,2.5vw,.78rem);line-height:1.4;margin-top:8px;overflow-wrap:anywhere}
+#hakkimizda .feature-grid::before{display:block}
+}
+</style>
 </body></html>
