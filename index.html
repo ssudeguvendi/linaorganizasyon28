@@ -75,13 +75,7 @@
 @keyframes linaOrbit{to{--lina-angle:360deg;opacity:0}}
 @media(prefers-reduced-motion:reduce){#hakkimizda .lina-spark,#hakkimizda .lina-star,#hakkimizda .feature-card::after{display:none!important}#hakkimizda.lina-magic .intro-copy h2{animation:none;background:none;color:#342925}}
 </style>
-<script>
-(()=>{const section=document.getElementById('hakkimizda');if(!section||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();section.classList.add('lina-magic');
-for(const [x,y] of [[8,12],[92,12],[8,88],[92,88]]){for(let i=0;i<32;i++){const p=document.createElement('span');p.className='lina-spark';p.setAttribute('aria-hidden','true');p.style.left=x+'%';p.style.top=y+'%';const a=i*Math.PI/16,d=65+Math.random()*125;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');section.append(p);setTimeout(()=>p.remove(),2600)}}
-for(let i=0;i<20;i++){const s=document.createElement('span');s.className='lina-star';s.textContent='✦';s.setAttribute('aria-hidden','true');s.style.left=(4+Math.random()*92)+'%';s.style.top=(5+Math.random()*90)+'%';s.style.setProperty('--delay',(Math.random()*2)+'s');section.append(s)}
-},{threshold:.35});observer.observe(section)})();
-</script>
+
 <style>
 #hakkimizda.intro{padding:48px 6vw 52px;scroll-margin-top:100px}
 #hakkimizda .intro-copy{max-width:1000px;margin:0 auto 24px}
@@ -95,4 +89,26 @@ for(let i=0;i<20;i++){const s=document.createElement('span');s.className='lina-s
 #hakkimizda .feature-card .icon{margin-bottom:12px;font-size:2.2rem}
 @media(max-width:700px){#hakkimizda.intro{padding:36px 5vw}#hakkimizda .intro-copy h2{font-size:clamp(1.65rem,6vw,2.3rem)}}
 </style><script>(()=>{const h=document.querySelector('#hakkimizda h2');if(!h)return;const fix=()=>{if(h.querySelector('br'))h.querySelector('br').replaceWith(document.createTextNode(' '))};fix();new MutationObserver(fix).observe(h,{childList:true})})();</script>
+<style>
+#hakkimizda .lina-show{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#hakkimizda.lina-magic .intro-copy h2{animation:linaTitleShow 2.2s .65s both}
+@keyframes linaTitleShow{0%{opacity:0;filter:blur(8px);background-position:100% 0}45%{opacity:1;filter:blur(0)}100%{opacity:1;background-position:0 0}}
+#hakkimizda.lina-magic .feature-card{animation:linaFinal .85s 2.7s both}
+#hakkimizda.lina-magic .feature-card:nth-child(2){animation-delay:3.3s}
+#hakkimizda.lina-magic .feature-card:nth-child(3){animation-delay:3.9s}
+@keyframes linaFinal{0%{opacity:0;transform:translateY(18px);box-shadow:0 0 0 transparent}65%{opacity:1;box-shadow:0 0 28px #e7cfab}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hakkimizda.lina-magic .feature-card,#hakkimizda.lina-magic .intro-copy h2{animation:none!important}}
+</style>
+<script>
+(()=>{const s=document.getElementById('hakkimizda');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+const ob=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;ob.disconnect();s.classList.add('lina-magic');const cv=document.createElement('canvas');cv.className='lina-show';cv.setAttribute('aria-hidden','true');s.append(cv);const ctx=cv.getContext('2d');if(!ctx){cv.remove();return}const w=s.clientWidth,h=s.clientHeight,dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);
+const colors=['#d9aa55','#e9b7a4','#fff5df','#f4d49b'];const particles=[];const bursts=[{t:.85,x:.17,y:.25,n:85},{t:1.15,x:.83,y:.20,n:100},{t:1.65,x:.35,y:.12,n:65},{t:2.05,x:.68,y:.35,n:85},{t:2.6,x:.12,y:.48,n:55},{t:2.9,x:.89,y:.48,n:65}];let last=0;const begin=performance.now();
+function glow(x,y,r,color,a){ctx.globalAlpha=Math.max(0,a);ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=r*3;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function frame(now){const t=(now-begin)/1000,dt=Math.min(.035,t-last);last=t;ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
+for(const b of bursts){const age=t-b.t;if(age<0&&age>-.8){const q=1+age/.8;const x=(b.x<.5?.03:.97)*w+(b.x-(b.x<.5?.03:.97))*w*q,y=h+(b.y*h-h)*q;for(let j=0;j<14;j++)glow(x,y+j*4,Math.max(.7,3-j*.15),'#e5b45b',1-j/15)}if(age>=0&&!b.done){b.done=true;for(let i=0;i<b.n;i++){const a=Math.random()*Math.PI*2,v=(35+Math.random()*125)*Math.min(1.2,w/600+.4),depth=.45+Math.random()*.75;particles.push({x:b.x*w,y:b.y*h,vx:Math.cos(a)*v*depth,vy:Math.sin(a)*v*depth,r:1+Math.random()*2.5,c:colors[i%4],life:1.3+Math.random()*1.7,age:0})}}if(age>=0&&age<.18)glow(b.x*w,b.y*h,10*(1-age/.18)+2,'#fff5df',1-age/.18)}
+for(const p of particles){p.age+=dt;if(p.age>p.life)continue;const ox=p.x,oy=p.y;p.vx*=Math.pow(.65,dt);p.vy+=55*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const alpha=(1-p.age/p.life)*(.65+.35*Math.sin(p.age*35)**2);ctx.globalAlpha=alpha;ctx.strokeStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=7;ctx.lineWidth=p.r*.7;ctx.beginPath();ctx.moveTo(ox-p.vx*.035,oy-p.vy*.035);ctx.lineTo(p.x,p.y);ctx.stroke();glow(p.x,p.y,p.r,p.c,alpha)}
+ctx.globalAlpha=1;ctx.shadowBlur=0;if(t<5)requestAnimationFrame(frame);else cv.remove()}
+requestAnimationFrame(frame);
+},{threshold:.25});ob.observe(s)})();
+</script>
 </body></html>
