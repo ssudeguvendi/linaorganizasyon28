@@ -82,4 +82,17 @@ for(const [x,y] of [[8,12],[92,12],[8,88],[92,88]]){for(let i=0;i<32;i++){const 
 for(let i=0;i<20;i++){const s=document.createElement('span');s.className='lina-star';s.textContent='✦';s.setAttribute('aria-hidden','true');s.style.left=(4+Math.random()*92)+'%';s.style.top=(5+Math.random()*90)+'%';s.style.setProperty('--delay',(Math.random()*2)+'s');section.append(s)}
 },{threshold:.35});observer.observe(section)})();
 </script>
+<style>
+#hakkimizda.intro{padding:48px 6vw 52px;scroll-margin-top:100px}
+#hakkimizda .intro-copy{max-width:1000px;margin:0 auto 24px}
+#hakkimizda .intro-copy h2{font-size:clamp(1.85rem,3.4vw,3.1rem);line-height:1.12;letter-spacing:.015em}
+#hakkimizda .intro-copy h2 br{display:none}
+#hakkimizda .intro-copy h2 br::after{content:" "}
+#hakkimizda .intro-copy .eyebrow{margin-bottom:8px}
+#hakkimizda .short-line{margin:12px auto}
+#hakkimizda .intro-copy .text-link{margin-top:12px}
+#hakkimizda .feature-card{min-height:220px;padding:24px 18px}
+#hakkimizda .feature-card .icon{margin-bottom:12px;font-size:2.2rem}
+@media(max-width:700px){#hakkimizda.intro{padding:36px 5vw}#hakkimizda .intro-copy h2{font-size:clamp(1.65rem,6vw,2.3rem)}}
+</style><script>(()=>{const h=document.querySelector('#hakkimizda h2');if(!h)return;const fix=()=>{if(h.querySelector('br'))h.querySelector('br').replaceWith(document.createTextNode(' '))};fix();new MutationObserver(fix).observe(h,{childList:true})})();</script>
 </body></html>
