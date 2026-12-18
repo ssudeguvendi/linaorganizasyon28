@@ -7,6 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20"><link rel="stylesheet" href="zera.css?v=5">
+<style>
+.hero .wedding-motion{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+.wedding-motion img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;animation:linaWedding 18s linear infinite;will-change:opacity,transform}
+.wedding-motion img:nth-child(1){animation-delay:0s}
+.wedding-motion img:nth-child(2){animation-delay:6s}
+.wedding-motion img:nth-child(3){animation-delay:12s}
+@keyframes linaWedding{0%{opacity:0;transform:scale(1.02)} 8%{opacity:1} 33.33%{opacity:1} 42%{opacity:0;transform:scale(1.10)} 100%{opacity:0;transform:scale(1.10)}}
+.hero .hero-glow{animation:linaGlow 9s ease-in-out infinite alternate}
+@keyframes linaGlow{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wedding-motion img{animation:none!important;opacity:0}.wedding-motion img:first-child{opacity:1}.hero .hero-glow{animation:none}}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -16,7 +27,7 @@
     <nav class="nav"><a href="#anasayfa" data-i18n="navHome">Ana Sayfa</a><a href="#hakkimizda" data-i18n="navAbout">Hakkımızda</a><a href="#galeri" data-i18n="navGallery">Galeri</a><a href="#iletisim" data-i18n="navContact">İletişim</a><div class="language-switch" role="group" aria-label="Dil seçimi"><button type="button" data-language="tr" aria-pressed="true">TR</button><span></span><button type="button" data-language="en" aria-pressed="false">EN</button></div><a class="nav-button" href="https://www.instagram.com/linaorganizasyon28/" target="_blank" rel="noreferrer" data-i18n="navQuote">Teklif Al</a></nav>
   </header>
   <main>
-    <section class="hero" id="anasayfa"><div class="hero-shade"></div><div class="hero-glow"></div><div class="hero-content reveal"><p class="script" data-i18n="heroScript">En özel anlarınız</p><h1 data-i18n-html="heroTitle">ZARAFETLE<br>TASARLANIR</h1><div class="ornament"><span></span><b>✦</b><span></span></div><p class="hero-text" data-i18n="heroText">Hayallerinizi gerçeğe dönüştürüyor, en kıymetli anlarınıza zarif dokunuşlarla değer katıyoruz.</p><div class="hero-actions"><a class="btn btn-primary" href="#galeri"><span data-i18n="heroCta">Konseptleri Keşfedin</span> <span>→</span></a><a class="btn btn-soft" href="https://www.instagram.com/linaorganizasyon28/" target="_blank" rel="noreferrer">Instagram</a></div></div><a class="scroll" href="#galeri" aria-label="Aşağı kaydır"><span></span></a></section>
+    <section class="hero" id="anasayfa"><div class="wedding-motion" aria-hidden="true"><img src="lina-sahil.jpeg" alt="" fetchpriority="high"><img src="konseptler/dugun.jpg" alt=""><img src="konseptler/nisan.jpg" alt=""></div><div class="hero-shade"></div><div class="hero-glow"></div><div class="hero-content reveal"><p class="script" data-i18n="heroScript">En özel anlarınız</p><h1 data-i18n-html="heroTitle">ZARAFETLE<br>TASARLANIR</h1><div class="ornament"><span></span><b>✦</b><span></span></div><p class="hero-text" data-i18n="heroText">Hayallerinizi gerçeğe dönüştürüyor, en kıymetli anlarınıza zarif dokunuşlarla değer katıyoruz.</p><div class="hero-actions"><a class="btn btn-primary" href="#galeri"><span data-i18n="heroCta">Konseptleri Keşfedin</span> <span>→</span></a><a class="btn btn-soft" href="https://www.instagram.com/linaorganizasyon28/" target="_blank" rel="noreferrer">Instagram</a></div></div><a class="scroll" href="#galeri" aria-label="Aşağı kaydır"><span></span></a></section>
     <section class="concepts section" id="galeri"><div class="section-title reveal"><p class="eyebrow" data-i18n="conceptsEyebrow">Konseptler</p><h2 class="concepts-title" data-i18n-html="conceptsTitle"><span class="concepts-title-main">Her hikâyeye özel</span><span class="concepts-title-accent">bir atmosfer</span></h2><div class="ornament dark"><span></span><b>✦</b><span></span></div><p class="concepts-intro" data-i18n="conceptsIntro">Hayalinizdeki kutlamaya dokunun, seçkin detaylardan oluşan kataloğu keşfedin.</p></div>
       <div class="concept-grid">
         <button class="concept-card reveal" type="button" data-concept="kina" aria-haspopup="dialog"><img src="konseptler/kina.jpg" alt="Lüks kına gecesi konsepti" loading="lazy"><span class="concept-card-shade"></span><span class="concept-card-copy"><small data-i18n="kinaKicker">Geleneksel zarafet</small><strong data-i18n="kinaTitle">Kına</strong><i data-i18n="exploreGallery">Galeriyi keşfet <b>→</b></i></span></button>
