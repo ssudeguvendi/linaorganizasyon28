@@ -1,0 +1,50 @@
+name: Responsive mobile images
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mobile-images.yml'
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import re
+          paths=['lina-sahil.webp','konseptler/dugun.webp','konseptler/nisan.webp','konseptler/kina.webp','imageszeraartfilm-kapak.webp']
+          f=Path('index.html')
+          s=f.read_text()
+          for name in paths:
+              p=Path(name)
+              out=p.with_name(p.stem+'-mobile.webp')
+              with Image.open(p) as im:
+                  im.thumbnail((960,1280),Image.Resampling.LANCZOS)
+                  im.save(out,'WEBP',quality=83,method=6)
+              if out.stat().st_size >= p.stat().st_size:
+                  out.unlink()
+                  continue
+              with Image.open(out) as small, Image.open(p) as large:
+                  if small.width < large.width:
+                      s=s.replace('<img src="'+name+'"','<img src="'+name+'" srcset="'+out.as_posix()+' '+str(small.width)+'w, '+name+' '+str(large.width)+'w" sizes="(max-width:700px) 100vw, '+str(large.width)+'px"')
+              s=s.replace('data-slide-src="'+name+'"','data-slide-src="'+name+'" data-mobile-src="'+out.as_posix()+'"')
+              if name=='lina-sahil.webp':
+                  s=s.replace('</head>','<style>@media(max-width:700px){.hero::before{background-image:url("'+out.as_posix()+'")}}</style></head>')
+          s=s.replace('img.src=img.dataset.slideSrc','img.src=matchMedia("(max-width:700px)").matches&&img.dataset.mobileSrc?img.dataset.mobileSrc:img.dataset.slideSrc')
+          f.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.webp' index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Serve responsive mobile WebP images"
+            git push
+          fi
