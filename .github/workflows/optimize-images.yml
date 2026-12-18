@@ -1,0 +1,48 @@
+name: Optimize homepage images
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/optimize-images.yml'
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Create optimized copies and update references
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          paths = ['lina-sahil.jpeg','konseptler/dugun.jpg','konseptler/nisan.jpg','konseptler/kina.jpg','imageszeraartfilm-kapak.jpg']
+          for name in paths:
+              p=Path(name)
+              out=p.with_suffix('.webp')
+              with Image.open(p) as im:
+                  im=ImageOps.exif_transpose(im).convert('RGB')
+                  im.thumbnail((1920,1920),Image.Resampling.LANCZOS)
+                  im.save(out,'WEBP',quality=86,method=6)
+              print(name,p.stat().st_size,out.stat().st_size)
+              if out.stat().st_size >= p.stat().st_size:
+                  out.unlink()
+                  continue
+              for f in list(Path('.').glob('*.html'))+list(Path('.').glob('*.css'))+list(Path('.').glob('*.js')):
+                  s=f.read_text(encoding='utf-8')
+                  t=s.replace(name,out.as_posix())
+                  if t!=s: f.write_text(t,encoding='utf-8')
+          PY
+      - name: Save optimized assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.webp' '*.html' '*.css' '*.js'
+          if ! git diff --cached --quiet; then
+            git commit -m "Optimize homepage photos as WebP"
+            git push
+          fi
