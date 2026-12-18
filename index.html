@@ -111,4 +111,9 @@ ctx.globalAlpha=1;ctx.shadowBlur=0;if(t<5)requestAnimationFrame(frame);else cv.r
 requestAnimationFrame(frame);
 },{threshold:.25});ob.observe(s)})();
 </script>
+<style>
+#hakkimizda .intro-copy h2{font-family:"Cormorant Garamond",serif;font-weight:400;text-transform:none;letter-spacing:.035em;font-size:clamp(2rem,3.8vw,3.45rem);line-height:1.12}
+#hakkimizda .intro-copy h2 .lina-script-accent{font-family:"Parisienne",cursive;font-weight:400;color:#c9857d;letter-spacing:0;font-size:.94em;display:inline-block;margin-left:.15em}
+@media(max-width:700px){#hakkimizda .intro-copy h2{font-size:clamp(1.9rem,6vw,2.6rem)}}
+</style><script>(()=>{const h=document.querySelector('#hakkimizda h2');if(!h)return;const format=()=>{if(h.querySelector('.lina-script-accent'))return;const en=document.documentElement.lang==='en';const accent=document.createElement('span');accent.className='lina-script-accent';accent.textContent=en?'lives in the details.':'detaylarda gizlidir.';h.replaceChildren(document.createTextNode(en?'Elegance ':'Zarafet, '),accent)};format();new MutationObserver(format).observe(h,{childList:true})})();</script>
 </body></html>
