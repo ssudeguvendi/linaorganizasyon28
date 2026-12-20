@@ -52,9 +52,9 @@ renderCatalogOffers = function(offers, category, selectedOfferIndex = null) {
     instagram.className = 'catalog-contact-button whatsapp';
     instagram.href = 'https://www.instagram.com/zeraartfilm/';
     instagram.target = '_blank';
-    instagram.rel = 'noreferrer';
-    instagram.textContent = 'Instagram';
-    controls.append(call);
+    instagram.rel = 'noopener noreferrer';
+    instagram.textContent = '@zeraartfilm';
+    controls.append(call, instagram);
     contact.append(name, number, controls);
     actions.appendChild(contact);
     content.append(actions);
