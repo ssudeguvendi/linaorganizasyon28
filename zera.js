@@ -1,7 +1,7 @@
 // Zera Art Film - kendi iletişim bilgileri
 const zeraCatalog = {
   title: { tr: 'Zera Art Film', en: 'Zera Art Film' },
-  description: { tr: 'Profesyonel fotoğraf ve video hizmeti.', en: 'Professional photography and video service.' },
+  description: { tr: 'Tirebolu ve Giresun’da profesyonel fotoğraf ve video çekimi.', en: 'Professional photography and video services in Tirebolu and Giresun.' },
   images: [],
   offers: [
     { title: { tr: 'Fotoğraf & Video', en: 'Photography & Video' }, src: 'imageszeraartfilm-kapak.webp', alt: { tr: 'Zera Art Film fotoğraf ve video', en: 'Zera Art Film photography and video' } },
